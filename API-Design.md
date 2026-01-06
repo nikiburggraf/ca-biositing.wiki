@@ -70,7 +70,9 @@ Question: which of these are required?
 Question: What are we expecting here?
 
 * list of `feedstock_uuid`s that we can call GetFeedstock with?
+* are we expecting to pull tiles from MapBox that meet these descriptions through this API?
 * something else?
+
 
 ### Open Questions
 
