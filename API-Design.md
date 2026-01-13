@@ -37,44 +37,103 @@ From Tyler's comment:
 
 ## APIs
 
-### GetFeedstock
-`GET /api/feedstocks?id={feedstock_uuid}`
+## APIs
 
-Purpose: retrieve all Postgress(/mutable) info about a feedstock that would need to be consumed by the frontend
+### GetUsdaCensusData
+`GET /api/feedstocks/usda/census?main_crop={main_crop}&parameter={parameter}`
 
 #### Input
 
-* `id` -- corresponds to what, `Resource` table primary key ID?
+* `main_crop` (str?) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `parameter` (str) -- parameter to retrieve from `usda_census` table
 
 #### Output
 
-* `cost_per_ton`
-* `availability_status`
-* presumably some others
+* `main_crop` (str?) -- landIq `main_crop` data
+* `parameter` (str) -- parameter requested from `usda_census` table
+* `value` (??)
+* `unit`
+* `dimension`
+* `dimension_value`
+* `dimension_unit`
 
-#### Questions
 
-### ListFeedstocks
+#### Error Cases
 
-`GET /api/feedstocks?min_yield=500&type=almond`
+* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
+* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `main_crop` in the table
 
-Purpose: (guessing) retrieve feedstocks meeting certain criteria
+
+### ListUsdaCensusData
+`GET /api/feedstocks/usda/census?main_crop={main_crop}`
 
 #### Input
-Question: which of these are required?
 
-* `min_yield` -- ?
-* `type` -- agricultural residue type?
+* `main_crop` (str?) -- landIq `main_crop` data
 
-### Output
-Question: What are we expecting here?
+#### Output
 
-* list of `feedstock_uuid`s that we can call GetFeedstock with?
-* are we expecting to pull tiles from MapBox that meet these descriptions through this API?
-* something else?
+* `main_crop` (str?) -- landIq `main_crop` data
+* `data` (list) -- list of parameters, values, and related data
+  * `parameter` (str) -- parameter requested from `usda_census` table
+  * `value` (??)
+  * `unit`
+  * `dimension`
+  * `dimension_value`
+  * `dimension_unit`
+
+#### Error Cases
+
+* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
+
+
+### GetUsdaSurveyData
+`GET /api/feedstocks/usda/survey?main_crop={main_crop}&parameter={parameter}`
+
+#### Input
+
+* `main_crop` (str?) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `parameter` (str) -- parameter to retrieve from `usda_census` table
+
+#### Output
+
+* `main_crop` (str?) -- landIq `main_crop` data
+* `parameter` (str) -- parameter requested from `usda_census` table
+* `value` (??)
+* `unit`
+* `dimension`
+* `dimension_value`
+* `dimension_unit`
+
+
+#### Error Cases
+
+* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
+* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `main_crop` in the table
+
+
+### ListUsdaSurveyData
+`GET /api/feedstocks/usda/survey?main_crop={main_crop}`
+
+#### Input
+
+* `main_crop` (str?) -- landIq `main_crop` data
+
+#### Output
+
+* `main_crop` (str?) -- landIq `main_crop` data
+* `data` (list) -- list of parameters, values, and related data
+  * `parameter` (str) -- parameter requested from `usda_census` table
+  * `value` (??)
+  * `unit`
+  * `dimension`
+  * `dimension_value`
+  * `dimension_unit`
+
+#### Error Cases
+
+* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
 
 
 ### Open Questions
-
-* Are more calls needed?
-* What data should live in the JSON vs the API?
+* Should I be pulling up data by both `main_crop` and `geoid` together instead of just getting `main_crop` data?
