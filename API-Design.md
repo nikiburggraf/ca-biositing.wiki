@@ -37,8 +37,6 @@ From Tyler's comment:
 
 ## APIs
 
-## APIs
-
 ### GetUsdaCensusData
 `GET /api/feedstocks/usda/census?main_crop={main_crop}&parameter={parameter}`
 
@@ -135,5 +133,61 @@ From Tyler's comment:
 * 4xx: `CropNotFound` -- when `main_crop` is not found in the table
 
 
-### Open Questions
-* Should I be pulling up data by both `main_crop` and `geoid` together instead of just getting `main_crop` data?
+### GetResourceAvailability
+`GET /api/feedstocks/availability?main_crop={main_crop}`
+
+#### Input
+
+* `main_crop` (str?) -- landIq `main_crop` data
+
+#### Output
+
+* `main_crop` (str?) -- landIq `main_crop` data
+* `from_month`
+* `to_month`
+
+#### Error Cases
+
+* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
+
+
+### GetAnalysisData
+`GET /api/feedstocks/analysis?main_crop={main_crop}&parameter={parameter}`
+
+#### Input
+
+* `main_crop` (str?) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `parameter` (str) -- parameter to retrieve from `usda_census` table
+
+#### Output
+
+* `main_crop` (str?) -- landIq `main_crop` data
+* `parameter` (str) -- parameter requested from `usda_census` table
+* `value` (??)
+* `unit`
+
+
+#### Error Cases
+
+* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
+* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `main_crop` in the table
+
+
+### ListAnalysisData
+`GET /api/feedstocks/analysis?main_crop={main_crop}`
+
+#### Input
+
+* `main_crop` (str?) -- landIq `main_crop` data
+
+#### Output
+
+* `main_crop` (str?) -- landIq `main_crop` data
+* `data` (list) -- list of parameters, values, and related data
+  * `parameter` (str) -- parameter requested from `usda_census` table
+  * `value` (??)
+  * `unit`
+
+
+## Open Questions
+* Should I be pulling up data by both `main_crop` and `geoid` together instead of just getting `main_crop` data? (`main_crop` and `county` for the `Analyis` APIs?) 
