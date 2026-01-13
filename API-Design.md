@@ -38,16 +38,18 @@ From Tyler's comment:
 ## APIs
 
 ### GetUsdaCensusData
-`GET /api/feedstocks/usda/census?main_crop={main_crop}&parameter={parameter}`
+`GET /api/feedstocks/usda/census?main_crop={main_crop}&geoid={geoid}&parameter={parameter}`
 
 #### Input
 
 * `main_crop` (str?) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `geoid` (??)
 * `parameter` (str) -- parameter to retrieve from `usda_census` table
 
 #### Output
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 * `parameter` (str) -- parameter requested from `usda_census` table
 * `value` (??)
 * `unit`
@@ -63,15 +65,17 @@ From Tyler's comment:
 
 
 ### ListUsdaCensusData
-`GET /api/feedstocks/usda/census?main_crop={main_crop}`
+`GET /api/feedstocks/usda/census?main_crop={main_crop}&geoid={geoid}`
 
 #### Input
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 
 #### Output
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 * `data` (list) -- list of parameters, values, and related data
   * `parameter` (str) -- parameter requested from `usda_census` table
   * `value` (??)
@@ -86,16 +90,18 @@ From Tyler's comment:
 
 
 ### GetUsdaSurveyData
-`GET /api/feedstocks/usda/survey?main_crop={main_crop}&parameter={parameter}`
+`GET /api/feedstocks/usda/survey?main_crop={main_crop}&geoid={geoid}&parameter={parameter}`
 
 #### Input
 
 * `main_crop` (str?) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `geoid` (??)
 * `parameter` (str) -- parameter to retrieve from `usda_census` table
 
 #### Output
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 * `parameter` (str) -- parameter requested from `usda_census` table
 * `value` (??)
 * `unit`
@@ -111,15 +117,17 @@ From Tyler's comment:
 
 
 ### ListUsdaSurveyData
-`GET /api/feedstocks/usda/survey?main_crop={main_crop}`
+`GET /api/feedstocks/usda/survey?main_crop={main_crop}&geoid={geoid}`
 
 #### Input
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 
 #### Output
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 * `data` (list) -- list of parameters, values, and related data
   * `parameter` (str) -- parameter requested from `usda_census` table
   * `value` (??)
@@ -134,15 +142,17 @@ From Tyler's comment:
 
 
 ### GetResourceAvailability
-`GET /api/feedstocks/availability?main_crop={main_crop}`
+`GET /api/feedstocks/availability?main_crop={main_crop}&geoid={geoid}`
 
 #### Input
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 
 #### Output
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 * `from_month`
 * `to_month`
 
@@ -152,16 +162,18 @@ From Tyler's comment:
 
 
 ### GetAnalysisData
-`GET /api/feedstocks/analysis?main_crop={main_crop}&parameter={parameter}`
+`GET /api/feedstocks/analysis?main_crop={main_crop}&geoid={geoid}&parameter={parameter}`
 
 #### Input
 
 * `main_crop` (str?) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `geoid` (??)
 * `parameter` (str) -- parameter to retrieve from `usda_census` table
 
 #### Output
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 * `parameter` (str) -- parameter requested from `usda_census` table
 * `value` (??)
 * `unit`
@@ -174,20 +186,18 @@ From Tyler's comment:
 
 
 ### ListAnalysisData
-`GET /api/feedstocks/analysis?main_crop={main_crop}`
+`GET /api/feedstocks/analysis?main_crop={main_crop}&geoid={geoid}`
 
 #### Input
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 
 #### Output
 
 * `main_crop` (str?) -- landIq `main_crop` data
+* `geoid` (??)
 * `data` (list) -- list of parameters, values, and related data
   * `parameter` (str) -- parameter requested from `usda_census` table
   * `value` (??)
   * `unit`
-
-
-## Open Questions
-* Should I be pulling up data by both `main_crop` and `geoid` together instead of just getting `main_crop` data? (`main_crop` and `county` for the `Analyis` APIs?) 
