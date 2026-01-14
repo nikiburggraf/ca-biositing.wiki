@@ -42,20 +42,20 @@ From Tyler's comment:
 
 #### Input
 
-* `main_crop` (str?) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `geoid` (str)
 * `parameter` (str) -- parameter to retrieve from `usda_census` table
 
 #### Output
 
-* `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data
+* `geoid` (str)
 * `parameter` (str) -- parameter requested from `usda_census` table
-* `value` (??)
-* `unit`
-* `dimension`
-* `dimension_value`
-* `dimension_unit`
+* `value` (float)
+* `unit` (str)
+* `dimension` (str)
+* `dimension_value` (float)
+* `dimension_unit` (str)
 
 
 #### Error Cases
@@ -69,20 +69,20 @@ From Tyler's comment:
 
 #### Input
 
-* `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data
+* `geoid` (str)
 
 #### Output
 
-* `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data
+* `geoid` (str)
 * `data` (list) -- list of parameters, values, and related data
   * `parameter` (str) -- parameter requested from `usda_census` table
-  * `value` (??)
-  * `unit`
-  * `dimension`
-  * `dimension_value`
-  * `dimension_unit`
+  * `value` (float)
+  * `unit` (str)
+  * `dimension` (str)
+  * `dimension_value` (float)
+  * `dimension_unit` (str)
 
 #### Error Cases
 
@@ -94,20 +94,20 @@ From Tyler's comment:
 
 #### Input
 
-* `main_crop` (str?) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `geoid` (str)
 * `parameter` (str) -- parameter to retrieve from `usda_census` table
 
 #### Output
 
-* `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data
+* `geoid` (str)
 * `parameter` (str) -- parameter requested from `usda_census` table
-* `value` (??)
-* `unit`
-* `dimension`
-* `dimension_value`
-* `dimension_unit`
+* `value` (float)
+* `unit` (str)
+* `dimension` (str)
+* `dimension_value` (float)
+* `dimension_unit` (str)
 
 
 #### Error Cases
@@ -122,19 +122,19 @@ From Tyler's comment:
 #### Input
 
 * `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
+* `geoid` (str)
 
 #### Output
 
-* `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data
+* `geoid` (str)
 * `data` (list) -- list of parameters, values, and related data
   * `parameter` (str) -- parameter requested from `usda_census` table
-  * `value` (??)
-  * `unit`
-  * `dimension`
-  * `dimension_value`
-  * `dimension_unit`
+  * `value` (float)
+  * `unit` (str)
+  * `dimension` (str)
+  * `dimension_value` (float)
+  * `dimension_unit` (str)
 
 #### Error Cases
 
@@ -146,15 +146,15 @@ From Tyler's comment:
 
 #### Input
 
-* `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data
+* `geoid` (str)
 
 #### Output
 
-* `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
-* `from_month`
-* `to_month`
+* `main_crop` (str) -- landIq `main_crop` data
+* `geoid` (str)
+* `from_month` (int)
+* `to_month` (int)
 
 #### Error Cases
 
@@ -166,17 +166,17 @@ From Tyler's comment:
 
 #### Input
 
-* `main_crop` (str?) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `geoid` (str)
 * `parameter` (str) -- parameter to retrieve from `usda_census` table
 
 #### Output
 
-* `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data
+* `geoid` (str)
 * `parameter` (str) -- parameter requested from `usda_census` table
-* `value` (??)
-* `unit`
+* `value` (float)
+* `unit` (str)
 
 
 #### Error Cases
@@ -190,14 +190,14 @@ From Tyler's comment:
 
 #### Input
 
-* `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data
+* `geoid` (str)
 
 #### Output
 
-* `main_crop` (str?) -- landIq `main_crop` data
-* `geoid` (??)
+* `main_crop` (str) -- landIq `main_crop` data
+* `geoid` (str)
 * `data` (list) -- list of parameters, values, and related data
   * `parameter` (str) -- parameter requested from `usda_census` table
-  * `value` (??)
-  * `unit`
+  * `value` (float)
+  * `unit` (str)
