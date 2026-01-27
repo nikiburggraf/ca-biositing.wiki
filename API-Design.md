@@ -38,17 +38,17 @@ From Tyler's comment:
 ## APIs
 
 ### GetUsdaCensusData
-`GET /api/feedstocks/usda/census?main_crop={main_crop}&geoid={geoid}&parameter={parameter}`
+`GET /api/feedstocks/usda/census?usda_crop={usda_crop}&geoid={geoid}&parameter={parameter}`
 
 #### Input
 
-* `main_crop` (str) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `usda_crop` (str)
 * `geoid` (str)
 * `parameter` (str) -- parameter to retrieve from `usda_census` table
 
 #### Output
 
-* `main_crop` (str) -- landIq `main_crop` data
+* `usda_crop` (str) -- landIq `usda_crop` data
 * `geoid` (str)
 * `parameter` (str) -- parameter requested from `usda_census` table
 * `value` (float)
@@ -60,21 +60,49 @@ From Tyler's comment:
 
 #### Error Cases
 
-* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
-* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `main_crop` in the table
+* 4xx: `CropNotFound` -- when `usda_crop` is not found in the table
+* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `usda_crop` in the table
+
+
+
+### GetUsdaCensusDataByResource
+`GET /api/feedstocks/usda/census?resource={resource}&geoid={geoid}&parameter={parameter}`
+
+#### Input
+
+* `resource` (str) -- landIq `resource` data (API will need to convert to `usda_crop` via `main_crop`)
+* `geoid` (str)
+* `parameter` (str) -- parameter to retrieve from `usda_census` table
+
+#### Output
+
+* `resource` (str) -- landIq `resource` data
+* `geoid` (str)
+* `parameter` (str) -- parameter requested from `usda_census` table
+* `value` (float)
+* `unit` (str)
+* `dimension` (str)
+* `dimension_value` (float)
+* `dimension_unit` (str)
+
+
+#### Error Cases
+
+* 4xx: `ResourceNotFound` -- when `resource` is not found in the table
+* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `resource` in the table
 
 
 ### ListUsdaCensusData
-`GET /api/feedstocks/usda/census?main_crop={main_crop}&geoid={geoid}`
+`GET /api/feedstocks/usda/census?usda_crop={usda_crop}&geoid={geoid}`
 
 #### Input
 
-* `main_crop` (str) -- landIq `main_crop` data
+* `usda_crop` (str)
 * `geoid` (str)
 
 #### Output
 
-* `main_crop` (str) -- landIq `main_crop` data
+* `usda_crop` (str) -- landIq `usda_crop` data
 * `geoid` (str)
 * `data` (list) -- list of parameters, values, and related data
   * `parameter` (str) -- parameter requested from `usda_census` table
@@ -86,21 +114,46 @@ From Tyler's comment:
 
 #### Error Cases
 
-* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
+* 4xx: `CropNotFound` -- when `usda_crop` is not found in the table
 
 
-### GetUsdaSurveyData
-`GET /api/feedstocks/usda/survey?main_crop={main_crop}&geoid={geoid}&parameter={parameter}`
+### ListUsdaCensusDataByResource
+`GET /api/feedstocks/usda/census?resource={resource}&geoid={geoid}`
 
 #### Input
 
-* `main_crop` (str) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `resource` (str) -- landIq `resource` data (API will need to convert to `usda_crop` via `main_crop`)
+* `geoid` (str)
+
+#### Output
+
+* `resource` (str) -- landIq `resource` data
+* `geoid` (str)
+* `data` (list) -- list of parameters, values, and related data
+  * `parameter` (str) -- parameter requested from `usda_census` table
+  * `value` (float)
+  * `unit` (str)
+  * `dimension` (str)
+  * `dimension_value` (float)
+  * `dimension_unit` (str)
+
+#### Error Cases
+
+* 4xx: `ResourceNotFound` -- when `resource` is not found in the table
+
+
+### GetUsdaSurveyData
+`GET /api/feedstocks/usda/survey?usda_crop={usda_crop}&geoid={geoid}&parameter={parameter}`
+
+#### Input
+
+* `usda_crop` (str)
 * `geoid` (str)
 * `parameter` (str) -- parameter to retrieve from `usda_census` table
 
 #### Output
 
-* `main_crop` (str) -- landIq `main_crop` data
+* `usda_crop` (str) -- landIq `usda_crop` data
 * `geoid` (str)
 * `parameter` (str) -- parameter requested from `usda_census` table
 * `value` (float)
@@ -112,21 +165,49 @@ From Tyler's comment:
 
 #### Error Cases
 
-* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
-* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `main_crop` in the table
+* 4xx: `CropNotFound` -- when `usda_crop` is not found in the table
+* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `usda_crop` in the table
 
 
-### ListUsdaSurveyData
-`GET /api/feedstocks/usda/survey?main_crop={main_crop}&geoid={geoid}`
+
+### GetUsdaSurveyDataByResource
+`GET /api/feedstocks/usda/survey?resource={resource}&geoid={geoid}&parameter={parameter}`
 
 #### Input
 
-* `main_crop` (str?) -- landIq `main_crop` data
+* `resource` (str) -- landIq `resource` data (API will need to convert to `usda_crop` via `main_crop`)
+* `geoid` (str)
+* `parameter` (str) -- parameter to retrieve from `usda_census` table
+
+#### Output
+
+* `resource` (str) -- landIq `resource` data
+* `geoid` (str)
+* `parameter` (str) -- parameter requested from `usda_census` table
+* `value` (float)
+* `unit` (str)
+* `dimension` (str)
+* `dimension_value` (float)
+* `dimension_unit` (str)
+
+
+#### Error Cases
+
+* 4xx: `ResourceNotFound` -- when `resource` is not found in the table
+* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `resource` in the table
+
+
+### ListUsdaSurveyData
+`GET /api/feedstocks/usda/survey?usda_crop={usda_crop}&geoid={geoid}`
+
+#### Input
+
+* `usda_crop` (str?)
 * `geoid` (str)
 
 #### Output
 
-* `main_crop` (str) -- landIq `main_crop` data
+* `usda_crop` (str) -- landIq `usda_crop` data
 * `geoid` (str)
 * `data` (list) -- list of parameters, values, and related data
   * `parameter` (str) -- parameter requested from `usda_census` table
@@ -138,41 +219,69 @@ From Tyler's comment:
 
 #### Error Cases
 
-* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
+* 4xx: `CropNotFound` -- when `usda_crop` is not found in the table
 
 
-### GetResourceAvailability
-`GET /api/feedstocks/availability?main_crop={main_crop}&geoid={geoid}`
+
+### ListUsdaSurveyDataByResource
+`GET /api/feedstocks/usda/survey?resource={resource}&geoid={geoid}`
 
 #### Input
 
-* `main_crop` (str) -- landIq `main_crop` data
+* `resource` (str?) -- landIq `resource` data (API will need to convert to `usda_crop` via `main_crop`)
 * `geoid` (str)
 
 #### Output
 
-* `main_crop` (str) -- landIq `main_crop` data
+* `resource` (str) -- landIq `resource` data
+* `geoid` (str)
+* `data` (list) -- list of parameters, values, and related data
+  * `parameter` (str) -- parameter requested from `usda_census` table
+  * `value` (float)
+  * `unit` (str)
+  * `dimension` (str)
+  * `dimension_value` (float)
+  * `dimension_unit` (str)
+
+#### Error Cases
+
+* 4xx: `ResourceNotFound` -- when `resource` is not found in the table
+
+
+
+
+### GetResourceAvailability
+`GET /api/feedstocks/availability?resource={resource}&geoid={geoid}`
+
+#### Input
+
+* `resource` (str) -- landIq `resource` data
+* `geoid` (str)
+
+#### Output
+
+* `resource` (str) -- landIq `resource` data
 * `geoid` (str)
 * `from_month` (int)
 * `to_month` (int)
 
 #### Error Cases
 
-* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
+* 4xx: `ResourceNotFound` -- when `resource` is not found in the table
 
 
 ### GetAnalysisData
-`GET /api/feedstocks/analysis?main_crop={main_crop}&geoid={geoid}&parameter={parameter}`
+`GET /api/feedstocks/analysis?resource={resource}&geoid={geoid}&parameter={parameter}`
 
 #### Input
 
-* `main_crop` (str) -- landIq `main_crop` data (API will need to convert to `usda_crop`)
+* `resource` (str) -- landIq `resource` data
 * `geoid` (str)
 * `parameter` (str) -- parameter to retrieve from `usda_census` table
 
 #### Output
 
-* `main_crop` (str) -- landIq `main_crop` data
+* `resource` (str) -- landIq `resource` data
 * `geoid` (str)
 * `parameter` (str) -- parameter requested from `usda_census` table
 * `value` (float)
@@ -181,23 +290,28 @@ From Tyler's comment:
 
 #### Error Cases
 
-* 4xx: `CropNotFound` -- when `main_crop` is not found in the table
-* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `main_crop` in the table
+* 4xx: `ResourceNotFound` -- when `resource` is not found in the table
+* 4xx: `ParameterNotFound` -- when `parameter` is not found for a particular `resource` in the table
 
 
 ### ListAnalysisData
-`GET /api/feedstocks/analysis?main_crop={main_crop}&geoid={geoid}`
+`GET /api/feedstocks/analysis?resource={resource}&geoid={geoid}`
 
 #### Input
 
-* `main_crop` (str) -- landIq `main_crop` data
+* `resource` (str) -- landIq `resource` data
 * `geoid` (str)
 
 #### Output
 
-* `main_crop` (str) -- landIq `main_crop` data
+* `resource` (str) -- landIq `resource` data
 * `geoid` (str)
 * `data` (list) -- list of parameters, values, and related data
   * `parameter` (str) -- parameter requested from `usda_census` table
   * `value` (float)
   * `unit` (str)
+
+
+#### Error Cases
+
+* 4xx: `ResourceNotFound` -- when `resource` is not found in the table
